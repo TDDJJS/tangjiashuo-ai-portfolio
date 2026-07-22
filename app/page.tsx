@@ -10,9 +10,9 @@ const skills = [
 ];
 
 const projects = [
-  { number: "01", title: "AI Workflow", tag: "COMFYUI / PROMPT", className: "work-one" },
-  { number: "02", title: "Data Systems", tag: "PYTHON / SQL", className: "work-two" },
-  { number: "03", title: "Campus Tools", tag: "JAVA / MYSQL", className: "work-three" },
+  { number: "01", title: "AIGC Workflow", tag: "COMFYUI / PROMPT", className: "work-one", description: "搭建图像生成与提示词优化的基础工作流。" },
+  { number: "02", title: "Hospital Data Ops", tag: "EXCEL / SYSTEM", className: "work-two", description: "系统数据整理、权限维护与问题反馈闭环。" },
+  { number: "03", title: "Campus Tools", tag: "JAVA / MYSQL", className: "work-three", description: "参与校园管理小程序的基础功能模块开发。" },
 ];
 
 export default function Home() {
@@ -68,7 +68,7 @@ export default function Home() {
             <p>HANGZHOU · CHINA</p>
           </div>
           <div className="about-copy">
-            <p className="large-intro">软件工程背景，专注于 <em>AI 协同开发</em>、数据处理与技术支持。在复杂信息中寻找清晰路径，并把想法做成可交付的成果。</p>
+            <p className="large-intro">浙江万里学院软件工程本科在读，专注于 <em>AI 协同开发</em>、数据处理与技术支持。在复杂信息中寻找清晰路径，并把想法做成可交付的成果。</p>
             <div className="contact-line"><span>EMAIL</span><a href="mailto:1875603379@qq.com">1875603379@qq.com</a></div>
             <div className="contact-line"><span>PHONE</span><a href="tel:15958838070">159 5883 8070</a></div>
             <div className="numbers">
@@ -80,21 +80,33 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="timeline-section section shell" id="experience">
+        <div className="timeline-heading">
+          <div className="section-label"><span>02</span> EXPERIENCE</div>
+          <h2>经历让技术<br />真正落地。</h2>
+        </div>
+        <div className="timeline-list">
+          <article className="timeline-item"><div className="timeline-date">2022.09 — 2026.06</div><div><p className="timeline-kicker">EDUCATION</p><h3>浙江万里学院 <span>· 软件工程 / 本科</span></h3><p>系统学习软件开发全流程，核心课程包括数据结构与算法、操作系统原理、数据库系统、软件测试与质量保证、计算机网络、Java 程序设计。</p></div></article>
+          <article className="timeline-item"><div className="timeline-date">2025.09 — 2025.12</div><div><p className="timeline-kicker">INTERNSHIP</p><h3>郑州仁康医院有限责任公司 <span>· 实习生</span></h3><p>协助整理医院系统运行数据与问题反馈记录；使用 Excel 进行数据统计与问题跟踪；参与系统数据备份、权限管理及基础信息维护。</p></div></article>
+          <article className="timeline-item"><div className="timeline-date">2023.09 — 2025.06</div><div><p className="timeline-kicker">CAMPUS EXPERIENCE</p><h3>校园计算机技术服务小组 <span>· 技术干事</span></h3><p>整理实验数据、搭建编程测试环境，参与校园管理小程序开发；运用 Java、MySQL 编写基础功能模块，并组织计算机基础知识分享会。</p></div></article>
+        </div>
+      </section>
+
       <section className="works-section section" id="works">
         <div className="shell works-heading">
-          <div className="section-label"><span>02</span> SELECTED WORK</div>
+          <div className="section-label"><span>03</span> SELECTED WORK</div>
           <h2>不是堆叠技能，<br />而是解决问题。</h2>
         </div>
         <div className="work-strip shell">
           {projects.map((project) => <article className={`work-card ${project.className}`} key={project.number}>
             <div className="work-art"><span>{project.number}</span><div className="art-shape" /></div>
-            <div className="work-meta"><span>{project.tag}</span><h3>{project.title}</h3><button aria-label={`查看 ${project.title}`}>↗</button></div>
+            <div className="work-meta"><span>{project.tag}</span><h3>{project.title}</h3><p>{project.description}</p><button aria-label={`查看 ${project.title}`}>↗</button></div>
           </article>)}
         </div>
       </section>
 
       <section className="strengths-section section shell" id="strengths">
-        <div className="strengths-top"><div className="section-label"><span>03</span> CAPABILITIES</div><p>跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
+        <div className="strengths-top"><div className="section-label"><span>04</span> CAPABILITIES</div><p>具备 CET-6 英文读写能力，跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
         <div className="skill-grid">
           {skills.map(([index, title, copy]) => <article className="skill-card" key={index}><span>{index}</span><h3>{title}</h3><p>{copy}</p><i>↗</i></article>)}
         </div>
@@ -103,7 +115,7 @@ export default function Home() {
       <footer className="contact-section" id="contact">
         <div className="contact-orb orb-a" /><div className="contact-orb orb-b" />
         <div className="shell contact-inner">
-          <p className="eyebrow">04 · LET&apos;S CONNECT</p>
+          <p className="eyebrow">05 · LET&apos;S CONNECT</p>
           <h2>有想法？<br /><i>一起实现。</i></h2>
           <a className="mail-link" href="mailto:1875603379@qq.com">1875603379@qq.com <span>↗</span></a>
           <div className="footer-line"><span>唐嘉硕 · AI 编程工程师</span><span>杭州 / 中国</span><span>© 2026</span></div>
