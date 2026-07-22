@@ -101,9 +101,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="ai-case-section section" id="ai-workflow">
+        <div className="shell ai-case-heading">
+          <div className="section-label"><span>04</span> AI WORKFLOW</div>
+          <div><p className="ai-case-kicker">COMFYUI / IPADAPTER / PROMPT ENGINEERING</p><h2>让创意从想法<br />变成<em>可复用的流程。</em></h2></div>
+        </div>
+        <div className="shell ai-case-feature">
+          <div className="ai-case-copy"><span>AI PRACTICE</span><h3>ComfyUI<br />工作流实践</h3><p>基于节点式工作流完成图像生成、参考图一致性、人物面部适配与模型选择等基础任务，理解提示词、采样与模型配置之间的协作关系。</p><div className="ai-case-tags"><b>COMFYUI</b><b>IPADAPTER</b><b>MODEL CONFIG</b><b>PROMPT</b></div></div>
+          <div className="ai-case-cover"><img src="/ai-workflow/workflow-cover.png" alt="AIGC 工作流封面" /></div>
+        </div>
+        <div className="shell ai-shot-grid">
+          <figure className="ai-shot ai-shot-wide"><img src="/ai-workflow/face-reference-workflow.png" alt="人物参考图与 FaceID 工作流" /><figcaption><span>01</span> Face Reference / 人物参考一致性</figcaption></figure>
+          <figure className="ai-shot"><img src="/ai-workflow/product-consistency-workflow.png" alt="产品一致性工作流" /><figcaption><span>02</span> Product Consistency / 产品图生成</figcaption></figure>
+          <figure className="ai-shot"><img src="/ai-workflow/portrait-workflow.png" alt="人物图生成工作流" /><figcaption><span>03</span> Portrait Generation / 人像生成</figcaption></figure>
+          <figure className="ai-shot ai-shot-model"><img src="/ai-workflow/model-workflow.png" alt="模型选择与采样参数设置" /><figcaption><span>04</span> Model Configuration / 模型与采样</figcaption></figure>
+        </div>
+      </section>
+
       <section className="case-section section" id="case-study">
         <div className="shell case-heading">
-          <div className="section-label"><span>04</span> CASE STUDY</div>
+          <div className="section-label"><span>05</span> CASE STUDY</div>
           <div><p className="case-kicker">HOSPITAL SYSTEM OPERATIONS</p><h2>把系统运行<br />变得<em>清晰有序。</em></h2></div>
         </div>
         <div className="shell case-feature">
@@ -119,7 +136,7 @@ export default function Home() {
       </section>
 
       <section className="strengths-section section shell" id="strengths">
-        <div className="strengths-top"><div className="section-label"><span>05</span> CAPABILITIES</div><p>具备 CET-6 英文读写能力，跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
+        <div className="strengths-top"><div className="section-label"><span>06</span> CAPABILITIES</div><p>具备 CET-6 英文读写能力，跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
         <div className="skill-grid">
           {skills.map(([index, title, copy]) => <article className="skill-card" key={index}><span>{index}</span><h3>{title}</h3><p>{copy}</p><i>↗</i></article>)}
         </div>
@@ -128,7 +145,7 @@ export default function Home() {
       <footer className="contact-section" id="contact">
         <div className="contact-orb orb-a" /><div className="contact-orb orb-b" />
         <div className="shell contact-inner">
-          <p className="eyebrow">06 · LET&apos;S CONNECT</p>
+          <p className="eyebrow">07 · LET&apos;S CONNECT</p>
           <h2>有想法？<br /><i>一起实现。</i></h2>
           <div className="contact-details"><a className="mail-link" href="mailto:1875603379@qq.com">1875603379@qq.com <span>↗</span></a><a className="phone-link" href="tel:15958838070">159 5883 8070</a><p>浙江省杭州市 / 中国</p></div>
           <div className="footer-line"><span>唐嘉硕 · AI 编程工程师</span><span>杭州 / 中国</span><span>© 2026</span></div>
