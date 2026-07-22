@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 const skills = [
   ["01", "AI 协同编程", "熟悉 ChatGPT、Claude Code 与 AI Agent，能将需求拆解、代码生成和调试串成高效工作流。"],
@@ -17,6 +17,20 @@ const projects = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const spotlight = (event: MouseEvent<HTMLElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - box.left}px`);
+    event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - box.top}px`);
+  };
+
+  useEffect(() => {
+    const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+    }), { threshold: 0.14 });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main>
@@ -32,6 +46,7 @@ export default function Home() {
           <div className="nav-links">
             <button onClick={() => scrollTo("about")}>关于我</button>
             <button onClick={() => scrollTo("works")}>实践作品</button>
+            <button onClick={() => scrollTo("ai-workflow")}>AI 流程</button>
             <button onClick={() => scrollTo("strengths")}>核心优势</button>
           </div>
           <div className="nav-actions">
@@ -41,7 +56,7 @@ export default function Home() {
         </nav>
 
         <div className={`mobile-menu ${menuOpen ? "is-open" : ""}`}>
-          {[['关于我', 'about'], ['实践作品', 'works'], ['核心优势', 'strengths'], ['联系我', 'contact']].map(([label, id]) => (
+          {[['关于我', 'about'], ['实践作品', 'works'], ['AI 流程', 'ai-workflow'], ['核心优势', 'strengths'], ['联系我', 'contact']].map(([label, id]) => (
             <button key={id} onClick={() => { scrollTo(id); setMenuOpen(false); }}>{label}</button>
           ))}
         </div>
@@ -57,10 +72,10 @@ export default function Home() {
         <p className="side-caption">SCROLL TO DISCOVER <span>↓</span></p>
       </section>
 
-      <section className="about-section shell section" id="about">
+      <section className="about-section shell section reveal" data-reveal id="about">
         <div className="section-label"><span>01</span> PROFILE</div>
         <div className="about-grid">
-          <div className="portrait-card">
+          <div className="portrait-card interactive-card" onMouseMove={spotlight}>
             <div className="portrait-noise" />
             <div className="portrait-initials">T<br />J<br />S</div>
             <div className="portrait-orbit orbit-one" /><div className="portrait-orbit orbit-two" />
@@ -76,7 +91,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="timeline-section section shell" id="experience">
+      <section className="timeline-section section shell reveal" data-reveal id="experience">
         <div className="timeline-heading">
           <div className="section-label"><span>02</span> EXPERIENCE</div>
           <h2>经历让技术<br />真正落地。</h2>
@@ -88,20 +103,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="works-section section" id="works">
+      <section className="works-section section reveal" data-reveal id="works">
         <div className="shell works-heading">
           <div className="section-label"><span>03</span> SELECTED WORK</div>
           <h2>不是堆叠技能，<br />而是解决问题。</h2>
         </div>
         <div className="work-strip shell">
-          {projects.map((project) => <article className={`work-card ${project.className}`} key={project.number}>
+          {projects.map((project) => <article className={`work-card interactive-card ${project.className}`} onMouseMove={spotlight} key={project.number}>
             <div className="work-art"><span>{project.number}</span><div className="art-shape" /></div>
             <div className="work-meta"><span>{project.tag}</span><h3>{project.title}</h3><p>{project.description}</p><button aria-label={`查看 ${project.title}`}>↗</button></div>
           </article>)}
         </div>
       </section>
 
-      <section className="ai-case-section section" id="ai-workflow">
+      <section className="ai-case-section section reveal" data-reveal id="ai-workflow">
         <div className="shell ai-case-heading">
           <div className="section-label"><span>04</span> AI WORKFLOW</div>
           <div><p className="ai-case-kicker">COMFYUI / IPADAPTER / PROMPT ENGINEERING</p><h2>让创意从想法<br />变成<em>可复用的流程。</em></h2></div>
@@ -111,14 +126,14 @@ export default function Home() {
           <div className="ai-case-cover"><img src="/ai-workflow/workflow-cover.png" alt="AIGC 工作流封面" /></div>
         </div>
         <div className="shell ai-shot-grid">
-          <figure className="ai-shot ai-shot-wide"><img src="/ai-workflow/face-reference-workflow.png" alt="人物参考图与 FaceID 工作流" /><figcaption><span>01</span> Face Reference / 人物参考一致性</figcaption></figure>
-          <figure className="ai-shot"><img src="/ai-workflow/product-consistency-workflow.png" alt="产品一致性工作流" /><figcaption><span>02</span> Product Consistency / 产品图生成</figcaption></figure>
-          <figure className="ai-shot"><img src="/ai-workflow/portrait-workflow.png" alt="人物图生成工作流" /><figcaption><span>03</span> Portrait Generation / 人像生成</figcaption></figure>
-          <figure className="ai-shot ai-shot-model"><img src="/ai-workflow/model-workflow.png" alt="模型选择与采样参数设置" /><figcaption><span>04</span> Model Configuration / 模型与采样</figcaption></figure>
+          <figure className="ai-shot interactive-card ai-shot-wide" onMouseMove={spotlight}><img src="/ai-workflow/face-reference-workflow.png" alt="人物参考图与 FaceID 工作流" /><figcaption><span>01</span> Face Reference / 人物参考一致性</figcaption></figure>
+          <figure className="ai-shot interactive-card" onMouseMove={spotlight}><img src="/ai-workflow/product-consistency-workflow.png" alt="产品一致性工作流" /><figcaption><span>02</span> Product Consistency / 产品图生成</figcaption></figure>
+          <figure className="ai-shot interactive-card" onMouseMove={spotlight}><img src="/ai-workflow/portrait-workflow.png" alt="人物图生成工作流" /><figcaption><span>03</span> Portrait Generation / 人像生成</figcaption></figure>
+          <figure className="ai-shot interactive-card ai-shot-model" onMouseMove={spotlight}><img src="/ai-workflow/model-workflow.png" alt="模型选择与采样参数设置" /><figcaption><span>04</span> Model Configuration / 模型与采样</figcaption></figure>
         </div>
       </section>
 
-      <section className="case-section section" id="case-study">
+      <section className="case-section section reveal" data-reveal id="case-study">
         <div className="shell case-heading">
           <div className="section-label"><span>05</span> CASE STUDY</div>
           <div><p className="case-kicker">HOSPITAL SYSTEM OPERATIONS</p><h2>把系统运行<br />变得<em>清晰有序。</em></h2></div>
@@ -128,21 +143,21 @@ export default function Home() {
           <div className="case-summary"><span>2025.09 — 2025.12</span><h3>医院系统<br />数据与运维实践</h3><p>在郑州仁康医院实习期间，协助整理系统运行数据及问题反馈，参与数据统计、权限与基础信息维护，并推动问题闭环。</p><div className="case-tags"><b>EXCEL</b><b>DATA OPS</b><b>SYSTEM SUPPORT</b></div></div>
         </div>
         <div className="shell case-grid">
-          <figure className="case-shot shot-dashboard"><img src="/case-study/hospital-dashboard.png" alt="医院系统数据概览界面" /><figcaption><span>01</span> 数据概览 / 运行指标</figcaption></figure>
-          <figure className="case-shot shot-users"><img src="/case-study/hospital-users.png" alt="医院系统用户管理界面" /><figcaption><span>02</span> 用户管理 / 权限维护</figcaption></figure>
-          <figure className="case-shot shot-schedule"><img src="/case-study/hospital-schedule.png" alt="医院系统医生排班管理界面" /><figcaption><span>03</span> 排班管理 / 问题跟踪</figcaption></figure>
-          <figure className="case-shot shot-info"><img src="/case-study/hospital-info.png" alt="医院信息管理界面" /><figcaption><span>04</span> 基础信息 / 系统维护</figcaption></figure>
+          <figure className="case-shot interactive-card shot-dashboard" onMouseMove={spotlight}><img src="/case-study/hospital-dashboard.png" alt="医院系统数据概览界面" /><figcaption><span>01</span> 数据概览 / 运行指标</figcaption></figure>
+          <figure className="case-shot interactive-card shot-users" onMouseMove={spotlight}><img src="/case-study/hospital-users.png" alt="医院系统用户管理界面" /><figcaption><span>02</span> 用户管理 / 权限维护</figcaption></figure>
+          <figure className="case-shot interactive-card shot-schedule" onMouseMove={spotlight}><img src="/case-study/hospital-schedule.png" alt="医院系统医生排班管理界面" /><figcaption><span>03</span> 排班管理 / 问题跟踪</figcaption></figure>
+          <figure className="case-shot interactive-card shot-info" onMouseMove={spotlight}><img src="/case-study/hospital-info.png" alt="医院信息管理界面" /><figcaption><span>04</span> 基础信息 / 系统维护</figcaption></figure>
         </div>
       </section>
 
-      <section className="strengths-section section shell" id="strengths">
+      <section className="strengths-section section shell reveal" data-reveal id="strengths">
         <div className="strengths-top"><div className="section-label"><span>06</span> CAPABILITIES</div><p>具备 CET-6 英文读写能力，跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
         <div className="skill-grid">
-          {skills.map(([index, title, copy]) => <article className="skill-card" key={index}><span>{index}</span><h3>{title}</h3><p>{copy}</p><i>↗</i></article>)}
+          {skills.map(([index, title, copy]) => <article className="skill-card interactive-card" onMouseMove={spotlight} key={index}><span>{index}</span><h3>{title}</h3><p>{copy}</p><i>↗</i></article>)}
         </div>
       </section>
 
-      <footer className="contact-section" id="contact">
+      <footer className="contact-section reveal" data-reveal id="contact">
         <div className="contact-orb orb-a" /><div className="contact-orb orb-b" />
         <div className="shell contact-inner">
           <p className="eyebrow">07 · LET&apos;S CONNECT</p>
