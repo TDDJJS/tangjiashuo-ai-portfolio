@@ -104,8 +104,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="case-section section" id="case-study">
+        <div className="shell case-heading">
+          <div className="section-label"><span>04</span> CASE STUDY</div>
+          <div><p className="case-kicker">HOSPITAL SYSTEM OPERATIONS</p><h2>把系统运行<br />变得<em>清晰有序。</em></h2></div>
+        </div>
+        <div className="shell case-feature">
+          <div className="case-cover"><img src="/case-study/hospital-cover.png" alt="医院系统运维案例封面" /></div>
+          <div className="case-summary"><span>2025.09 — 2025.12</span><h3>医院系统<br />数据与运维实践</h3><p>在郑州仁康医院实习期间，协助整理系统运行数据及问题反馈，参与数据统计、权限与基础信息维护，并推动问题闭环。</p><div className="case-tags"><b>EXCEL</b><b>DATA OPS</b><b>SYSTEM SUPPORT</b></div></div>
+        </div>
+        <div className="shell case-grid">
+          <figure className="case-shot shot-dashboard"><img src="/case-study/hospital-dashboard.png" alt="医院系统数据概览界面" /><figcaption><span>01</span> 数据概览 / 运行指标</figcaption></figure>
+          <figure className="case-shot shot-users"><img src="/case-study/hospital-users.png" alt="医院系统用户管理界面" /><figcaption><span>02</span> 用户管理 / 权限维护</figcaption></figure>
+          <figure className="case-shot shot-schedule"><img src="/case-study/hospital-schedule.png" alt="医院系统医生排班管理界面" /><figcaption><span>03</span> 排班管理 / 问题跟踪</figcaption></figure>
+          <figure className="case-shot shot-info"><img src="/case-study/hospital-info.png" alt="医院信息管理界面" /><figcaption><span>04</span> 基础信息 / 系统维护</figcaption></figure>
+        </div>
+      </section>
+
       <section className="strengths-section section shell" id="strengths">
-        <div className="strengths-top"><div className="section-label"><span>04</span> CAPABILITIES</div><p>具备 CET-6 英文读写能力，跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
+        <div className="strengths-top"><div className="section-label"><span>05</span> CAPABILITIES</div><p>具备 CET-6 英文读写能力，跨越代码、数据与创意工具<br />让技术创造更大的确定性。</p></div>
         <div className="skill-grid">
           {skills.map(([index, title, copy]) => <article className="skill-card" key={index}><span>{index}</span><h3>{title}</h3><p>{copy}</p><i>↗</i></article>)}
         </div>
@@ -114,7 +131,7 @@ export default function Home() {
       <footer className="contact-section" id="contact">
         <div className="contact-orb orb-a" /><div className="contact-orb orb-b" />
         <div className="shell contact-inner">
-          <p className="eyebrow">05 · LET&apos;S CONNECT</p>
+          <p className="eyebrow">06 · LET&apos;S CONNECT</p>
           <h2>有想法？<br /><i>一起实现。</i></h2>
           <a className="mail-link" href="mailto:1875603379@qq.com">1875603379@qq.com <span>↗</span></a>
           <div className="footer-line"><span>唐嘉硕 · AI 编程工程师</span><span>杭州 / 中国</span><span>© 2026</span></div>
