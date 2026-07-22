@@ -68,7 +68,7 @@ export default function Home() {
             <p>HANGZHOU · CHINA</p>
           </div>
           <div className="about-copy">
-            <p className="large-intro">浙江万里学院软件工程本科在读，专注于 <em>AI 协同开发</em>、数据处理与技术支持。在复杂信息中寻找清晰路径，并把想法做成可交付的成果。</p>
+            <p className="large-intro">曾就读于浙江万里学院软件工程专业，专注于 <em>AI 协同开发</em>、数据处理与技术支持。在复杂信息中寻找清晰路径，并把想法做成可交付的成果。</p>
             <div className="contact-line"><span>EMAIL</span><a href="mailto:1875603379@qq.com">1875603379@qq.com</a></div>
             <div className="contact-line"><span>PHONE</span><a href="tel:15958838070">159 5883 8070</a></div>
             <div className="numbers">
