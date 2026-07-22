@@ -12,7 +12,6 @@ const skills = [
 const projects = [
   { number: "01", title: "AIGC Workflow", tag: "COMFYUI / PROMPT", className: "work-one", description: "搭建图像生成与提示词优化的基础工作流。" },
   { number: "02", title: "Hospital Data Ops", tag: "EXCEL / SYSTEM", className: "work-two", description: "系统数据整理、权限维护与问题反馈闭环。" },
-  { number: "03", title: "Campus Tools", tag: "JAVA / MYSQL", className: "work-three", description: "参与校园管理小程序的基础功能模块开发。" },
 ];
 
 export default function Home() {
@@ -69,8 +68,6 @@ export default function Home() {
           </div>
           <div className="about-copy">
             <p className="large-intro">曾就读于浙江万里学院软件工程专业，专注于 <em>AI 协同开发</em>、数据处理与技术支持。在复杂信息中寻找清晰路径，并把想法做成可交付的成果。</p>
-            <div className="contact-line"><span>EMAIL</span><a href="mailto:1875603379@qq.com">1875603379@qq.com</a></div>
-            <div className="contact-line"><span>PHONE</span><a href="tel:15958838070">159 5883 8070</a></div>
             <div className="numbers">
               <div><b>06</b><span>英语等级 CET</span></div>
               <div><b>2026</b><span>毕业年份</span></div>
@@ -133,7 +130,7 @@ export default function Home() {
         <div className="shell contact-inner">
           <p className="eyebrow">06 · LET&apos;S CONNECT</p>
           <h2>有想法？<br /><i>一起实现。</i></h2>
-          <a className="mail-link" href="mailto:1875603379@qq.com">1875603379@qq.com <span>↗</span></a>
+          <div className="contact-details"><a className="mail-link" href="mailto:1875603379@qq.com">1875603379@qq.com <span>↗</span></a><a className="phone-link" href="tel:15958838070">159 5883 8070</a><p>浙江省杭州市 / 中国</p></div>
           <div className="footer-line"><span>唐嘉硕 · AI 编程工程师</span><span>杭州 / 中国</span><span>© 2026</span></div>
         </div>
       </footer>
