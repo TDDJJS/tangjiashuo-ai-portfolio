@@ -72,7 +72,6 @@ export default function Home() {
             <div className="contact-line"><span>EMAIL</span><a href="mailto:1875603379@qq.com">1875603379@qq.com</a></div>
             <div className="contact-line"><span>PHONE</span><a href="tel:15958838070">159 5883 8070</a></div>
             <div className="numbers">
-              <div><b>04</b><span>能力方向</span></div>
               <div><b>06</b><span>英语等级 CET</span></div>
               <div><b>2026</b><span>毕业年份</span></div>
             </div>
